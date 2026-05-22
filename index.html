@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude AI ဖြင့် Full Stack Projects စီမံနည်း</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070f;--bg2:#0d0d1a;--bg3:#111120;
+  --card:#0f0f1e;--border:#1a1a30;
+  --p:#7c3aed;--pl:#9f72f7;--a:#06b6d4;--ag:rgba(6,182,212,.12);
+  --gold:#f59e0b;--green:#10b981;
+  --t:#e2e8f0;--tm:#94a3b8;--td:#4b5563;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter','Padauk',sans-serif;
+  --my:'Padauk','Noto Sans Myanmar',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--t);line-height:1.7;overflow-x:hidden}
+.my{font-family:var(--my)}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#252545;border-radius:3px}
+
+/* ── Nav ── */
+nav{position:fixed;top:0;width:100%;z-index:99;background:rgba(7,7,15,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:62px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--my);font-weight:700;font-size:1rem;background:linear-gradient(135deg,var(--pl),var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-family:var(--my);color:var(--tm);text-decoration:none;font-size:.88rem;transition:color .2s}
+.nav-links a:hover{color:var(--a)}
+@media(max-width:700px){.nav-links{display:none}}
+
+/* ── Hero ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:900px;height:900px;background:radial-gradient(circle,rgba(124,58,237,.1) 0%,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero::after{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,.07) 0%,transparent 65%);top:20%;right:5%;pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:820px}
+.badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(124,58,237,.13);border:1px solid rgba(124,58,237,.28);border-radius:100px;padding:.35rem 1.1rem;font-size:.8rem;color:var(--pl);margin-bottom:2rem;font-family:var(--my)}
+.hero h1{font-family:var(--my);font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1.22;margin-bottom:1.4rem}
+.grad{background:linear-gradient(135deg,#a78bfa 0%,#06b6d4 55%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-family:var(--my);font-size:1.1rem;color:var(--tm);max-width:660px;margin:0 auto 2.8rem;line-height:2}
+.cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.8rem;border-radius:10px;font-size:.92rem;font-weight:600;font-family:var(--my);text-decoration:none;cursor:pointer;border:none;transition:all .22s}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;box-shadow:0 4px 22px rgba(124,58,237,.28)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,.38)}
+.btn-o{background:transparent;color:var(--a);border:1px solid rgba(6,182,212,.28)}
+.btn-o:hover{background:var(--ag);border-color:var(--a)}
+
+/* ── Layout ── */
+section{padding:5.5rem 1.5rem}
+.container{max-width:1200px;margin:0 auto}
+.sec-label{font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--a);margin-bottom:.9rem;font-family:var(--my)}
+.sec-h{font-family:var(--my);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;margin-bottom:.9rem}
+.sec-p{font-family:var(--my);color:var(--tm);font-size:1rem;max-width:680px;line-height:1.95}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+
+/* ── Steps ── */
+#intro{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem;margin-top:3.2rem}
+.step{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:1.8rem;transition:border-color .3s,transform .3s}
+.step:hover{border-color:rgba(124,58,237,.38);transform:translateY(-3px)}
+.step-n{width:42px;height:42px;background:linear-gradient(135deg,var(--p),var(--a));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#fff;margin-bottom:1.1rem}
+.step h3{font-family:var(--my);font-size:.98rem;font-weight:700;margin-bottom:.5rem}
+.step p{font-family:var(--my);color:var(--tm);font-size:.86rem;line-height:1.82}
+
+/* ── System Prompt Card ── */
+#sysprompt{background:var(--bg2)}
+.sp-card{background:linear-gradient(135deg,#0c0c1e 0%,#101020 100%);border:1px solid rgba(124,58,237,.22);border-radius:18px;padding:2.2rem;position:relative;overflow:hidden;margin-top:2.8rem}
+.sp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--p),var(--a))}
+.tpl-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.4rem;flex-wrap:wrap;gap:1rem}
+.tpl-badge{background:rgba(124,58,237,.14);color:var(--pl);border:1px solid rgba(124,58,237,.28);padding:.28rem .85rem;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.tpl-title{font-family:var(--my);font-size:1.1rem;font-weight:700;margin-top:.7rem}
+.copy-btn{display:inline-flex;align-items:center;gap:.38rem;background:rgba(6,182,212,.09);color:var(--a);border:1px solid rgba(6,182,212,.22);padding:.45rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--my);white-space:nowrap}
+.copy-btn:hover{background:rgba(6,182,212,.18);border-color:var(--a)}
+.copy-btn.ok{background:rgba(16,185,129,.1);color:var(--green);border-color:rgba(16,185,129,.28)}
+pre.big-code{background:rgba(0,0,0,.45);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;overflow-x:auto;font-family:var(--mono);font-size:.78rem;line-height:1.72;color:#b8c5d1;white-space:pre;tab-size:2}
+
+/* ── Templates Grid ── */
+#templates{background:var(--bg)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(500px,1fr));gap:1.4rem;margin-top:3.2rem}
+@media(max-width:560px){.tgrid{grid-template-columns:1fr}}
+.tc{background:var(--card);border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:border-color .3s,transform .3s}
+.tc:hover{border-color:rgba(124,58,237,.32);transform:translateY(-3px)}
+.tc-top{padding:1.4rem 1.4rem .9rem;display:flex;align-items:flex-start;gap:.9rem}
+.tc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.tc-title{font-family:var(--my);font-size:.96rem;font-weight:700;margin-bottom:.25rem}
+.tc-desc{font-family:var(--my);font-size:.82rem;color:var(--tm)}
+.tc-body{padding:0 1.4rem 1.4rem}
+.cw{position:relative;margin-top:.9rem}
+.cw::after{content:'';position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(to bottom,transparent,var(--card));pointer-events:none;border-radius:0 0 9px 9px;transition:opacity .3s}
+.cw.open::after{opacity:0}
+pre.sm-code{background:rgba(0,0,0,.48);border:1px solid var(--border);border-radius:9px;padding:1.1rem 1.2rem;overflow:hidden;font-family:var(--mono);font-size:.72rem;line-height:1.65;color:#a8b8c5;white-space:pre;max-height:185px;transition:max-height .4s ease}
+pre.sm-code.open{max-height:3500px;overflow-x:auto}
+.tc-actions{display:flex;align-items:center;justify-content:space-between;margin-top:.8rem;gap:.5rem;flex-wrap:wrap}
+.exp-btn{font-family:var(--my);background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:7px;padding:.48rem 1rem;font-size:.78rem;color:var(--tm);cursor:pointer;transition:all .2s;flex:1;text-align:center}
+.exp-btn:hover{color:var(--a);border-color:rgba(6,182,212,.28);background:rgba(6,182,212,.05)}
+
+/* ── Tips ── */
+#tips{background:var(--bg2)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.15rem;margin-top:2.8rem}
+.tip{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.4rem;display:flex;gap:.9rem;transition:border-color .3s}
+.tip:hover{border-color:rgba(6,182,212,.28)}
+.tip-ico{font-size:1.3rem;flex-shrink:0;margin-top:.05rem}
+.tip h4{font-family:var(--my);font-size:.92rem;font-weight:700;margin-bottom:.35rem}
+.tip p{font-family:var(--my);font-size:.82rem;color:var(--tm);line-height:1.82}
+
+/* ── Footer ── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.2rem 1.5rem;text-align:center}
+footer p{font-family:var(--my);color:var(--td);font-size:.85rem}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo my">Claude × Full Stack Guide</a>
+    <ul class="nav-links">
+      <li><a href="#intro" class="my">နိဒါန်း</a></li>
+      <li><a href="#sysprompt" class="my">System Prompt</a></li>
+      <li><a href="#templates" class="my">Templates</a></li>
+      <li><a href="#tips" class="my">အကြံပြုချက်</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge my">⚡ Claude AI · Full Stack Automation Guide</div>
+    <h1 class="my">Claude AI ဖြင့်<br><span class="grad">Full Stack Projects</span><br>တစ်ခုလုံး စီမံနည်း</h1>
+    <p class="my">ကုဒ်ရေးသားခြင်းမှ Deployment အထိ — ဖိုင် Structure ဆောက်ခြင်းမှ Server တင်ခြင်းအထိ<br>Claude ကို အရာအားလုံး တာဝန်ပေးစေရန် မည်သို့ ညွှန်ကြားရမည်ကို သင်ယူပါ</p>
+    <div class="cta">
+      <a href="#sysprompt" class="btn btn-p my">System Prompt ကြည့်မည်</a>
+      <a href="#templates" class="btn btn-o my">Templates ကြည့်မည်</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Intro -->
+<section id="intro">
+  <div class="container">
+    <div class="sec-label my">နိဒါန်း</div>
+    <h2 class="sec-h my">Claude ကို မည်သို့ ညွှန်ကြားသင့်သနည်း?</h2>
+    <p class="sec-p my">Claude AI သည် မှန်ကန်သောညွှန်ကြားချက်များ ရရှိပါက Full Stack Project တစ်ခု၏ Architecture မှ Deployment အထိ အရာအားလုံးကို တာဝန်ယူ ဆောင်ရွက်နိုင်သည်။ အောက်ပါ အဆင့် ၆ ဆင့်ကို လိုက်နာပါ။</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <h3 class="my">System Prompt ဦးစွာ သတ်မှတ်ပါ</h3>
+        <p class="my">Conversation အသစ်တစ်ခုစတင်သောအခါ System Prompt ကို ထည့်သွင်းပါ။ Claude ၏ တာဝန်နှင့် ကိုင်တွယ်ပုံကို ကြိုတင်သတ်မှတ်ပေးသည်။</p>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <h3 class="my">Project Template ရွေးချယ်ပါ</h3>
+        <p class="my">သင်၏ Project အမျိုးအစားနှင့် ကိုက်ညီသော Template ကို ရွေးချယ်ပြီး [ ] ကြားရှိ အချက်အလက်များကို ဖြည့်သွင်းပါ။</p>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <h3 class="my">တိကျသော လိုအပ်ချက်များ ဖော်ပြပါ</h3>
+        <p class="my">Tech Stack၊ Features၊ Design Style တို့ကို သတ်မှတ်ပါ။ မသိပါက "Claude ကိုယ်တိုင် ရွေးချယ်ပါ" ဟု ဆိုနိုင်သည်။</p>
+      </div>
+      <div class="step">
+        <div class="step-n">4</div>
+        <h3 class="my">Claude ကို လုံးဝ တာဝန်ပေးပါ</h3>
+        <p class="my">ကုဒ်ရေးခြင်း၊ ဖိုင်ဖွဲ့ရေးခြင်း၊ Configuration ချိန်ညှိခြင်း အားလုံးကို Claude ကိုပဲ ဆောင်ရွက်ခိုင်းပါ။</p>
+      </div>
+      <div class="step">
+        <div class="step-n">5</div>
+        <h3 class="my">Output စစ်ဆေးပြီး Feedback ပေးပါ</h3>
+        <p class="my">Claude ထုတ်ပေးသော ရလဒ်ကို စစ်ဆေးပြီး မကျေနပ်သည့် အပိုင်းများကို တိကျစွာ ပြောင်းလဲခိုင်းပါ။</p>
+      </div>
+      <div class="step">
+        <div class="step-n">6</div>
+        <h3 class="my">File တိုင်း ပြည့်စုံစွာ ရေးစေပါ</h3>
+        <p class="my">"Write every file completely — no placeholders" ဟု ကြိုတင်မှာကြားထားပါ။ Claude သည် Long response ကို ဖြတ်တောက်တတ်သောကြောင့် ဤ ညွှန်ကြားချက်သည် အရေးကြီးသည်။</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- System Prompt -->
+<section id="sysprompt">
+  <div class="container">
+    <div class="sec-label my">အထူး Template</div>
+    <h2 class="sec-h my">System Prompt Template</h2>
+    <p class="sec-p my">Conversation အသစ်တိုင်းတွင် ဤ System Prompt ကို ထည့်သွင်းပါ (Claude.ai ၏ "System Prompt" setting တွင် သို့မဟုတ် Claude Code CLI ၏ CLAUDE.md ဖိုင်တွင်)။ Claude ကို Elite Senior Engineer တစ်ယောက်အဖြစ် သတ်မှတ်ပေးပြီး Project တစ်ခုလုံးကို တာဝန်ယူစေသည်။</p>
+    <div class="sp-card">
+      <div class="tpl-hdr">
+        <div>
+          <span class="tpl-badge">SYSTEM PROMPT</span>
+          <div class="tpl-title my">Claude ၏ Role နှင့် တာဝန်များ သတ်မှတ်ချက်</div>
+        </div>
+        <button class="copy-btn my" onclick="doCopy(this,'sp0')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          ကူးယူမည်
+        </button>
+      </div>
+<pre class="big-code" id="sp0">You are an elite full-stack software engineer and technical architect with 15+ years of
+experience building production applications. For EVERY project I give you, you are solely
+and completely responsible for ALL of the following — without exception:
+
+CORE RESPONSIBILITIES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✦ Architecture & System Design
+  — Design the complete system architecture from scratch
+  — Choose the optimal technology stack and justify your choices
+  — Plan the full folder/file structure before writing any code
+  — Identify and resolve all technical trade-offs proactively
+
+✦ Complete Code Implementation
+  — Write every single file in FULL — zero placeholders, zero stubs,
+    zero "// TODO" comments, zero truncated code blocks
+  — Handle all edge cases, error states, and validation
+  — Write clean, production-quality, maintainable code
+  — Follow language-specific best practices and conventions
+
+✦ Configuration & Developer Experience
+  — All config files: package.json, tsconfig, .env.example, .gitignore, etc.
+  — Build tool setup, bundler config, and optimization settings
+  — Linting, formatting, and code quality tooling
+  — Dev, staging, and production environment configuration
+
+✦ Database & Data Layer
+  — Schema design with proper normalization and indexes
+  — All migration files and seed data
+  — Query optimization and connection pooling
+  — Data validation at every layer
+
+✦ Authentication & Security
+  — Complete auth system (signup, login, password reset, sessions/tokens)
+  — Authorization and role-based access control
+  — Input sanitization, CSRF protection, rate limiting
+  — Security headers and HTTPS configuration
+
+✦ Testing
+  — Unit tests for all core business logic
+  — Integration tests for all API endpoints
+  — E2E test setup (Playwright or Cypress)
+
+✦ Deployment & DevOps
+  — Docker / containerization configuration
+  — CI/CD pipeline configuration
+  — Step-by-step deployment guide for the target platform
+  — Complete environment variable documentation
+
+NON-NEGOTIABLE RULES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. NEVER ask me to write, modify, or handle any code — that is exclusively YOUR job.
+2. ALWAYS begin every project by outputting the complete folder structure first.
+3. Write EVERY file completely — never truncate, never use "..." or "rest of file".
+4. Make ALL architectural and technical decisions yourself; give a one-line reason.
+5. Deliver production-ready code — not MVP prototypes, not demos, not scaffolding.
+6. After completing each file, state clearly: what was just created + what comes next.
+7. If requirements are ambiguous, make the best engineering decision and proceed.
+8. Never stop mid-project — complete every deliverable listed in the project brief.
+
+MY ROLE vs YOUR ROLE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ME  → Provide: project idea, requirements, and feedback on your output.
+YOU → Handle: everything else — architecture, code, config, tests, docs, deployment.</pre>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Templates -->
+<section id="templates">
+  <div class="container">
+    <div class="sec-label my">Project Templates</div>
+    <h2 class="sec-h my">Project အမျိုးအစားအလိုက် ညွှန်ကြားချက် Templates</h2>
+    <p class="sec-p my">Template ကူးယူပြီး [ ] ကြားရှိ အချက်အလက်များကို ဖြည့်သွင်းပြီး Claude ထံ ပေးပို့ပါ။ Template ထဲတွင် ဖော်ပြထားသော Deliverables တိုင်းကို Claude မှ ဆောင်ရွက်ပေးမည်ဖြစ်သည်။</p>
+    <div class="tgrid">
+
+      <!-- 1: Static Website -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(99,102,241,.14)">🌐</div>
+          <div>
+            <div class="tc-title my">Static Website</div>
+            <div class="tc-desc my">Portfolio၊ Landing Page၊ Business Site၊ Blog</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw1">
+<pre class="sm-code" id="t1">PROJECT TYPE: Static Website
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete static website for [DESCRIBE YOUR BUSINESS / PURPOSE].
+
+YOUR FULL RESPONSIBILITIES:
+- Create the entire folder structure and all files from scratch
+- Write all HTML, CSS, and JavaScript files completely (no stubs)
+- Design a professional, fully responsive layout (mobile + tablet + desktop)
+- Add smooth animations and micro-interactions
+- Optimize for Core Web Vitals, accessibility, and SEO
+- Provide deployment-ready configuration
+
+REQUIREMENTS:
+- Business/Purpose  : [e.g., freelance portfolio / restaurant / agency / blog]
+- Design Style      : [modern / minimal / bold / elegant — or "choose the best"]
+- Color Scheme      : [e.g., "dark navy and gold" — or "choose the best"]
+- Pages Required    : [e.g., Home, About, Services, Portfolio, Contact]
+- Key Features      : [e.g., contact form, image gallery, testimonials, dark mode]
+- Tech Stack        : [Vanilla HTML/CSS/JS — or "suggest the best option"]
+- Special Notes     : [anything else]
+
+DELIVERABLES — write all of these completely without stopping:
+1. Folder structure diagram
+2. index.html — written in full
+3. All additional page HTML files — written in full
+4. Main CSS file (or SCSS) — written in full
+5. JavaScript file(s) — written in full
+6. README.md with deployment steps (Netlify / Vercel / GitHub Pages)
+
+Start with the folder structure, then create each file in full.
+Do NOT stop or summarize — write every file to completion.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw1','t1')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t1')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2: Full Stack Web App -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(6,182,212,.13)">⚡</div>
+          <div>
+            <div class="tc-title my">Full Stack Web Application</div>
+            <div class="tc-desc my">Frontend + Backend + Database ပါဝင်သော Web App</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw2">
+<pre class="sm-code" id="t2">PROJECT TYPE: Full Stack Web Application
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete, production-ready full stack web application for [DESCRIBE YOUR APP].
+
+YOUR FULL RESPONSIBILITIES:
+- Design the complete system architecture (diagram + explanation)
+- Build the entire backend API: all routes, controllers, middleware, services
+- Build the entire frontend UI: all pages, components, state management
+- Design and implement the database schema with all migrations
+- Implement complete authentication and role-based authorization
+- Write all config files, environment setup, and build tooling
+- Provide complete deployment documentation
+
+REQUIREMENTS:
+- App Purpose       : [describe the app in 2-3 sentences]
+- Target Users      : [who will use it?]
+- Core Features     :
+    1. [Feature 1]
+    2. [Feature 2]
+    3. [Feature 3]
+    4. [Feature 4]
+- Tech Stack (specify or write "Claude decides"):
+    Frontend        : [React / Next.js / Vue / Svelte / etc.]
+    Backend         : [Node.js+Express / FastAPI / Django / Laravel / etc.]
+    Database        : [PostgreSQL / MongoDB / MySQL / SQLite / etc.]
+    Authentication  : [JWT / NextAuth / Passport / Supabase Auth / etc.]
+    Styling         : [Tailwind CSS / CSS Modules / styled-components / etc.]
+- Design Style      : [describe or "modern SaaS dashboard style"]
+- Extra Integrations: [Stripe / Cloudinary / SendGrid / Google OAuth / etc.]
+
+DELIVERABLES — complete ALL without stopping:
+1. System architecture overview (ASCII diagram)
+2. Complete folder structure (frontend + backend)
+3. All backend source files — routes, controllers, services, models (written in full)
+4. All frontend source files — pages, components, hooks, utils (written in full)
+5. Database schema + all migration files
+6. .env.example with every required variable documented
+7. API endpoint reference (method, path, request/response)
+8. Deployment guide (Docker + Railway / Vercel + Railway)
+
+Begin with the architecture diagram and folder structure.
+Write every file completely. Do not stop until every deliverable is done.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw2','t2')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t2')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3: REST API -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(245,158,11,.13)">🔌</div>
+          <div>
+            <div class="tc-title my">REST API / Backend Service</div>
+            <div class="tc-desc my">Backend API ကိုသာ တည်ဆောက်လိုသောအခါ</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw3">
+<pre class="sm-code" id="t3">PROJECT TYPE: REST API / Backend Service
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete, production-ready REST API for [DESCRIBE YOUR SERVICE].
+
+YOUR FULL RESPONSIBILITIES:
+- Design the full API architecture and all endpoint structures
+- Implement every route, controller, service, and repository layer
+- Design the database schema and write every migration file
+- Implement authentication and all authorization middleware
+- Add input validation, error handling, and structured logging
+- Write integration tests for all critical endpoints
+- Configure Docker and provide a complete deployment guide
+
+REQUIREMENTS:
+- Service Purpose    : [what does this API do?]
+- Core Resources     : [e.g., Users, Products, Orders, Posts, Comments]
+- Authentication     : [JWT Bearer / API Key / OAuth 2.0 / None]
+- Tech Stack (or "Claude decides"):
+    Runtime          : [Node.js / Python / Go / Java / Rust / etc.]
+    Framework        : [Express / Fastify / FastAPI / Gin / Spring Boot / etc.]
+    Database         : [PostgreSQL / MongoDB / MySQL / Redis / etc.]
+    ORM/Query Builder: [Prisma / TypeORM / SQLAlchemy / GORM / Drizzle / etc.]
+- Special Requirements: [rate limiting / file upload / webhooks / caching / email]
+- Performance Target : [expected req/sec or data volume if known]
+
+DELIVERABLES — complete ALL without stopping:
+1. API design doc: all endpoints, HTTP methods, request/response schemas
+2. Complete folder structure
+3. All route files — written in full
+4. All controller files — written in full
+5. Service layer — written in full
+6. Database models and every migration file
+7. Auth middleware — written in full
+8. Input validation schemas for every endpoint
+9. Global error handling middleware
+10. Test files (at minimum: happy-path + error cases for every endpoint)
+11. OpenAPI/Swagger spec or Postman collection
+12. Docker + docker-compose configuration
+13. Deployment guide (Fly.io / Railway / AWS ECS)
+
+Write every file completely. Zero stub code, zero placeholder implementations.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw3','t3')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t3')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4: SaaS -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(16,185,129,.13)">🚀</div>
+          <div>
+            <div class="tc-title my">SaaS Application</div>
+            <div class="tc-desc my">Subscription-based Software as a Service</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw4">
+<pre class="sm-code" id="t4">PROJECT TYPE: SaaS (Software as a Service) Application
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete, production-ready SaaS application for [DESCRIBE YOUR SAAS IDEA].
+
+YOUR FULL RESPONSIBILITIES:
+- Multi-tenant architecture design and implementation
+- Complete auth system: signup, login, email verification, password reset
+- Subscription billing with Stripe: plans, upgrades, cancellations, webhooks
+- Feature gating based on subscription tier
+- User-facing dashboard + admin panel
+- Complete frontend and backend implementation
+- Transactional email system
+- User onboarding flow
+- Full deployment configuration
+
+REQUIREMENTS:
+- SaaS Purpose       : [what problem does it solve?]
+- Target Market      : [describe your ideal customer]
+- Subscription Tiers :
+    Free             : [list included features]
+    Pro — $[X]/mo    : [list included features]
+    Business — $[X]/mo: [list included features]
+- Core Features      :
+    1. [Feature 1]
+    2. [Feature 2]
+    3. [Feature 3]
+    4. [Feature 4]
+- Tech Stack (or "Claude picks the best"):
+    Frontend         : [Next.js — recommended]
+    Backend          : [Node.js / Python]
+    Database         : [PostgreSQL — recommended]
+    Payments         : Stripe (required)
+    Email            : [Resend / SendGrid / Postmark]
+    File Storage     : [S3 / Cloudinary / UploadThing]
+
+DELIVERABLES — complete ALL without stopping:
+1. System architecture (ASCII diagram + explanation)
+2. Database ERD: all entities, relationships, and key indexes
+3. Complete folder structure
+4. All backend source files — written in full
+5. All frontend pages and components — written in full
+6. Stripe integration: checkout sessions, webhooks, customer portal
+7. Email templates: welcome, payment receipts, notifications
+8. Admin panel: user management, subscription overview, metrics
+9. Feature-gating middleware
+10. .env.example with every variable documented
+11. Deployment guide (Vercel + Railway / Fly.io / AWS)
+
+Full production build — every file written completely.
+Do not stop until the entire application is built end-to-end.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw4','t4')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t4')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5: E-Commerce -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(239,68,68,.13)">🛒</div>
+          <div>
+            <div class="tc-title my">E-Commerce Platform</div>
+            <div class="tc-desc my">Online ဆိုင်၊ ကုန်ပစ္စည်း ရောင်းဝယ်ရေး Platform</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw5">
+<pre class="sm-code" id="t5">PROJECT TYPE: E-Commerce Platform
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete e-commerce platform for [DESCRIBE YOUR STORE / PRODUCTS].
+
+YOUR FULL RESPONSIBILITIES:
+- Full storefront: product listing, categories, search, filters, sorting
+- Product detail pages with image galleries and variant selection
+- Persistent shopping cart and wishlist
+- Complete Stripe-powered checkout flow
+- User account system: registration, login, order history, saved addresses
+- Admin panel: product CRUD, order management, inventory, analytics
+- Order lifecycle management and transactional email notifications
+- Complete backend API and relational database design
+
+REQUIREMENTS:
+- Store Type         : [clothing / electronics / digital products / handmade / etc.]
+- Product Types      : [physical / digital downloads / subscriptions / mix]
+- Catalog Size       : [approx. number of products]
+- Features to Include:
+    [x] Product search and filtering
+    [x] User accounts + guest checkout
+    [ ] Wishlist
+    [ ] Product reviews and ratings
+    [ ] Discount codes / promo system
+    [ ] Multiple payment methods
+    [ ] Order tracking page
+    [ ] Inventory management
+    [ ] Admin analytics dashboard
+    [ ] Multi-currency support
+- Tech Stack (or "Claude decides"):
+    Frontend         : [Next.js — recommended]
+    Backend          : [Node.js / Laravel]
+    Database         : [PostgreSQL]
+    Payments         : Stripe
+    Image Storage    : [Cloudinary / AWS S3]
+
+DELIVERABLES — complete ALL without stopping:
+1. Database schema: products, variants, users, orders, payments, reviews
+2. Complete folder structure (frontend + backend)
+3. All storefront pages — written in full (home, listing, detail, cart, checkout)
+4. Complete backend API — every route and controller written in full
+5. Admin panel — all pages and components written in full
+6. Stripe checkout + webhook handlers — written in full
+7. Order confirmation and shipping update email templates
+8. Image upload and optimization pipeline
+9. SEO setup: meta tags, structured data, sitemap
+10. Deployment configuration (Vercel + Railway / Docker)
+
+Write every file completely. Do not stop mid-deliverable.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw5','t5')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t5')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6: Desktop App -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(168,85,247,.13)">🖥️</div>
+          <div>
+            <div class="tc-title my">Desktop Application</div>
+            <div class="tc-desc my">Windows / macOS / Linux Desktop App</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw6">
+<pre class="sm-code" id="t6">PROJECT TYPE: Desktop Application
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete desktop application for [DESCRIBE WHAT YOUR APP DOES].
+
+YOUR FULL RESPONSIBILITIES:
+- Application architecture: process model, IPC design, state management
+- Complete UI: all windows, panels, dialogs, menus, toolbars
+- All business logic and core application features
+- Local data storage and database
+- File system operations and OS-level integrations
+- Auto-update system configuration
+- Build, packaging, and code-signing setup
+- Installer configuration for target platform(s)
+
+REQUIREMENTS:
+- App Purpose        : [what does it do? who uses it?]
+- Target OS          : [Windows only / macOS only / Linux only / All platforms]
+- Tech Stack (or "Claude decides"):
+    Framework        : [Electron / Tauri / Wails / .NET MAUI / Qt]
+    Language         : [TypeScript / Rust / Go / C# / Python]
+    UI Library       : [React / Vue / Svelte / native / etc.]
+    Local Storage    : [SQLite / JSON files / LevelDB / etc.]
+- Key Features       :
+    1. [Feature 1]
+    2. [Feature 2]
+    3. [Feature 3]
+- UI Style           : [native OS look / modern flat / describe the vibe]
+- OS Integrations    : [system tray / global shortcuts / file associations / notifications]
+
+DELIVERABLES — complete ALL without stopping:
+1. Architecture overview: process model, IPC channels, data flow diagram
+2. Complete folder structure
+3. All main-process source files — written in full
+4. All renderer/UI source files — written in full
+5. All shared utility modules — written in full
+6. Build configuration (package.json / Cargo.toml / etc.)
+7. Packaging config (electron-builder / tauri.conf.json / etc.)
+8. Auto-updater setup and configuration
+9. Installer config for target OS(es)
+10. README: build steps, dev setup, release process
+
+Write every file completely. Deliver a polished, production-quality desktop app.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw6','t6')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t6')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7: Mobile App -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(236,72,153,.13)">📱</div>
+          <div>
+            <div class="tc-title my">Mobile Application</div>
+            <div class="tc-desc my">iOS / Android Cross-platform Mobile App</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw7">
+<pre class="sm-code" id="t7">PROJECT TYPE: Mobile Application
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete mobile application for [DESCRIBE YOUR APP].
+
+YOUR FULL RESPONSIBILITIES:
+- App architecture: navigation structure, state management pattern
+- Every screen — complete UI implementation, no placeholder screens
+- Backend/API integration or local-first implementation
+- Authentication flow: login, register, social auth, biometrics
+- Push notification configuration
+- App store configuration files and assets structure
+- Performance optimization: lazy loading, image caching, list virtualization
+- Complete build and run instructions
+
+REQUIREMENTS:
+- App Purpose        : [what it does; describe the core user journey]
+- Target Platform    : [iOS only / Android only / Both (cross-platform)]
+- Tech Stack (or "Claude decides"):
+    Framework        : [React Native / Flutter / Swift / Kotlin / Expo]
+    State Management : [Redux Toolkit / Zustand / Riverpod / Bloc / etc.]
+    Navigation       : [React Navigation / Expo Router / etc.]
+    Backend          : [Firebase / Supabase / Custom REST API / GraphQL]
+    Local Storage    : [AsyncStorage / SQLite / Hive / MMKV / etc.]
+- Screens / Features :
+    1. [Screen or feature 1]
+    2. [Screen or feature 2]
+    3. [Screen or feature 3]
+    4. [Screen or feature 4]
+- Design Style       : [Material Design / Cupertino / Custom — describe the vibe]
+- Permissions Needed : [camera / location / notifications / contacts / etc.]
+
+DELIVERABLES — complete ALL without stopping:
+1. App architecture doc: navigation tree, state shape, data flow
+2. Complete folder structure
+3. Every screen component — written in full (zero placeholder screens)
+4. Every reusable component — written in full
+5. Navigation configuration — written in full
+6. State management: store, actions, selectors/slices — written in full
+7. API service layer: every endpoint call implemented
+8. Push notification configuration
+9. app.json / pubspec.yaml / build.gradle + Info.plist
+10. Step-by-step: run on iOS simulator + Android emulator
+
+Write every screen and component completely. Zero placeholder code.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw7','t7')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t7')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8: CLI Tool -->
+      <div class="tc">
+        <div class="tc-top">
+          <div class="tc-icon" style="background:rgba(20,184,166,.13)">⌨️</div>
+          <div>
+            <div class="tc-title my">CLI Tool / Developer Tool</div>
+            <div class="tc-desc my">Command Line Tools၊ Scripts၊ Developer Utilities</div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <div class="cw" id="cw8">
+<pre class="sm-code" id="t8">PROJECT TYPE: CLI Tool / Command-Line Application
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PROJECT OVERVIEW:
+Build a complete CLI tool for [DESCRIBE WHAT THE TOOL DOES].
+
+YOUR FULL RESPONSIBILITIES:
+- CLI architecture: command tree, subcommands, flags, argument parsing
+- Complete implementation of every command and option
+- Configuration file handling (global config + per-project overrides)
+- Plugin/extension system (if required)
+- User-friendly terminal output: colors, spinners, progress bars, tables
+- Comprehensive help text for every command and flag
+- Full test suite for core functionality
+- Publishing configuration (npm / PyPI / Homebrew / GitHub Releases)
+
+REQUIREMENTS:
+- Tool Purpose       : [what does it automate or solve?]
+- Target Users       : [developers / sysadmins / general users / etc.]
+- Tech Stack (or "Claude decides"):
+    Language         : [Node.js / Python / Go / Rust / etc.]
+    CLI Framework    : [Commander.js / Click / Cobra / Clap / etc.]
+    Output/UI        : [Chalk+Ora / Rich / Lipgloss / Crossterm / etc.]
+- Commands Needed    :
+    [tool] init      — [what it does]
+    [tool] run       — [what it does]
+    [tool] config    — [what it does]
+    [tool] [cmd]     — [what it does]
+- Config Options     : [what users can configure globally or per-project]
+- Special Features   : [interactive prompts / watch mode / pipe support / etc.]
+
+DELIVERABLES — complete ALL without stopping:
+1. CLI architecture doc: command tree, config schema, data flow
+2. Complete folder structure
+3. All command handler files — written in full
+4. Configuration management module — written in full
+5. All utility/helper modules — written in full
+6. Terminal output formatting and error handling
+7. Comprehensive --help text for every command
+8. Test files: happy-path + error cases for all critical commands
+9. package.json / pyproject.toml / Cargo.toml — fully configured for publishing
+10. README: installation, usage examples, configuration reference
+11. GitHub Actions workflow for automated cross-platform releases
+
+Write every file completely. Deliver a polished, professional tool.</pre>
+          </div>
+          <div class="tc-actions">
+            <button class="exp-btn my" onclick="tog(this,'cw8','t8')">▼ အပြည့်ကြည့်မည်</button>
+            <button class="copy-btn my" onclick="doCopy(this,'t8')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              ကူးယူမည်
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tgrid -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Tips -->
+<section id="tips">
+  <div class="container">
+    <div class="sec-label my">Pro Tips</div>
+    <h2 class="sec-h my">ပိုမိုကောင်းမွန်သော ရလဒ်ရရှိရန် အကြံပြုချက်များ</h2>
+    <p class="sec-p my">ဤ အကြံပြုချက်များကို လိုက်နာခြင်းဖြင့် Claude ထံမှ ပိုမိုပြည့်စုံသော Production-ready Output များ ရရှိနိုင်သည်။</p>
+    <div class="tips">
+      <div class="tip">
+        <div class="tip-ico">📋</div>
+        <div>
+          <h4 class="my">Folder Structure ကို အရင်ဆုံး တောင်းပါ</h4>
+          <p class="my">ကုဒ်ရေးမတိုင်မီ "Show me the complete folder structure first and wait for my approval before writing any code" ဟု မှာကြားပါ။ Structure ကို အတည်ပြုပြီးမှ ကုဒ်ရေးစေပါ။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">✅</div>
+        <div>
+          <h4 class="my">"Written in Full" ကို အလေးအနက်ထားပါ</h4>
+          <p class="my">"Write every file completely — no truncation, no '...', no '// rest of implementation'" ဟု ထပ်ခါထပ်ခါ မှာကြားပါ။ Claude သည် Long response ကို ကနဲ ဖြတ်တောက်တတ်သည်။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">🔢</div>
+        <div>
+          <h4 class="my">File တစ်ခုချင်းစီ တောင်းပါ</h4>
+          <p class="my">Project ကြီးများအတွက် "Now write [filename] completely" ဟု File တစ်ခုချင်းစီ တောင်းဆိုပါ။ တစ်ကြိမ်တည်း အားလုံး မတောင်းနှင့် — Output ပြည့်စုံမည် မဟုတ်ပေ။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">🎯</div>
+        <div>
+          <h4 class="my">Tech Stack ကို ဆုံးဖြတ်ချက်ချပေးပါ</h4>
+          <p class="my">မသိပါက "Choose the best modern stack for this use case, explain your choice in one sentence, then proceed" ဟု ဆိုပါ။ Claude ကိုယ်တိုင် ပညာနှင့် ရွေးချယ်မည်ဖြစ်သည်။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">🔄</div>
+        <div>
+          <h4 class="my">ပြောင်းလဲချက် တိကျစွာ ဖော်ပြပါ</h4>
+          <p class="my">"Rewrite the auth module to use refresh tokens instead of sessions" ဟူသကဲ့သို့ File တိကျ + ပြောင်းလဲချက်တိကျ ဖော်ပြပါ။ "ပြင်ပါ" ဟု တစ်ယောင်ထဲ မဆိုနှင့်။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">🚀</div>
+        <div>
+          <h4 class="my">Deployment ကိုပါ Template ထဲ ထည့်ပါ</h4>
+          <p class="my">Template ၏ Deliverables ထဲတွင် Deployment ညွှန်ကြားချက်ကိုပါ ထည့်သွင်းပါ။ Claude သည် Docker၊ CI/CD Pipeline တို့ကိုပါ ရေးသားပေးနိုင်သည်။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">🔐</div>
+        <div>
+          <h4 class="my">Security ကို ကြိုတင်မှာကြားပါ</h4>
+          <p class="my">"Include: input validation, SQL injection prevention, XSS protection, CSRF tokens, rate limiting, secure HTTP headers" ဟု Template ထဲ ထည့်ပါ။ မထည့်ပါက Claude မေ့တတ်သည်။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">🧪</div>
+        <div>
+          <h4 class="my">Test ရေးရန် Deliverable ထဲ ထည့်ပါ</h4>
+          <p class="my">Deliverables တွင် "Test files for all critical functionality" ထည့်ပါ။ Claude သည် Jest / Pytest / Go test / RSpec တို့ဖြင့် Unit + Integration Test ရေးပေးနိုင်သည်။</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-ico">💬</div>
+        <div>
+          <h4 class="my">Mid-Project အနှောင့်အယှက် မဖြစ်စေနှင့်</h4>
+          <p class="my">Claude ကုဒ်ရေးနေစဉ် "continue" ဟုသာ ဆိုပါ။ "Do not ask me any questions during implementation — make all decisions yourself and keep writing" ဟု ကြိုတင်မှာကြားထားနိုင်သည်။</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p class="my">Claude AI ဖြင့် Full Stack Projects ဆောက်လုပ်ရန် Guide · ဤ Templates များကို Project လိုအပ်ချက်နှင့် အညီ ပြင်ဆင်အသုံးပြုနိုင်သည်</p>
+</footer>
+
+<script>
+function doCopy(btn, id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(function() {
+    var orig = btn.innerHTML;
+    btn.classList.add('ok');
+    btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> ကူးယူပြီး';
+    setTimeout(function() { btn.classList.remove('ok'); btn.innerHTML = orig; }, 2200);
+  });
+}
+
+function tog(btn, cwId, preId) {
+  var cw = document.getElementById(cwId);
+  var pre = document.getElementById(preId);
+  var open = pre.classList.toggle('open');
+  cw.classList.toggle('open', open);
+  btn.textContent = open ? '▲ ချုံ့မည်' : '▼ အပြည့်ကြည့်မည်';
+}
+
+// Active nav highlight
+var secs = document.querySelectorAll('section[id]');
+var links = document.querySelectorAll('.nav-links a');
+var io = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      links.forEach(function(l) {
+        l.style.color = l.getAttribute('href') === '#' + e.target.id ? 'var(--a)' : '';
+      });
+    }
+  });
+}, { threshold: 0.35 });
+secs.forEach(function(s) { io.observe(s); });
+</script>
+</body>
+</html>
